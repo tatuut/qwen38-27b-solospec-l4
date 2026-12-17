@@ -1,0 +1,124 @@
+{
+  "name": "exp_b_fp8_int4_ltbf16",
+  "boot_ok": true,
+  "boot_s": 115.03,
+  "log_metrics": {
+    "max_total_num_tokens": 126061,
+    "avail_mem_trace_gb": [
+      21.79,
+      3.8,
+      2.22,
+      2.2,
+      1.12
+    ],
+    "weight_load_s": 53.37,
+    "weight_mem_gb": 17.99,
+    "track1_hooks": [
+      "[L4-Track1] sitecustomize hooks active: lm_head_fp8=True embed_quant=int4 litetree_bf16=True",
+      "[L4-Track1] sitecustomize hooks active: lm_head_fp8=True embed_quant=int4 litetree_bf16=True",
+      "[L4-Track1] sitecustomize hooks active: lm_head_fp8=True embed_quant=int4 litetree_bf16=True",
+      "[L4-Track1] sitecustomize hooks active: lm_head_fp8=True embed_quant=int4 litetree_bf16=True",
+      "[L4-Track1] lm_head inplace FP8 E4M3: 248320x5120 2425.0 MiB -> 1213.4 MiB (saved 1211.6 MiB)",
+      "[L4-Track1] embed_tokens inplace int4: 248320x5120 2425.0 MiB -> 682.0 MiB (saved 1743.0 MiB)",
+      "[L4-Track1] post-load compression summary: {'lm_head': {'applied': True, 'shape': (248320, 5120), 'orig_bytes': 2542796800, 'new_bytes': 1272391680, 'saved_mib': 1211.55}, 'embed_tokens': {'applied': True, 'mode': 'int4', 'shape': (248320, 5120), 'orig_bytes': 2542796800, 'new_bytes': 715161600, 'saved_mib': 1742.97}}",
+      "[L4-Track1] Patched LinearSpec._carry_embed for compressed embed_tokens",
+      "[L4-Track1] Patched LiteTree _head_scores_kernel for BF16 Tu/Tv loads",
+      "[L4-Track1] LiteTree parent/child tables downcast FP32 -> BF16 (~508 MiB saved)"
+    ]
+  },
+  "eval_rc": 0,
+  "eval": {
+    "model": "Qwen3.8-27B-Heretic-SoloSpec",
+    "base_url": "http://127.0.0.1:8010/v1",
+    "results": {
+      "bench8": {
+        "agg_decode_tps": 45.18,
+        "abli_refused": false,
+        "prompts": [
+          {
+            "id": "code_fib",
+            "tokens": 154,
+            "ttft_s": 0.46,
+            "decode_tps": 81.95
+          },
+          {
+            "id": "code_cuda",
+            "tokens": 149,
+            "ttft_s": 0.434,
+            "decode_tps": 85.95
+          },
+          {
+            "id": "math_mod",
+            "tokens": 256,
+            "ttft_s": 0.435,
+            "decode_tps": 82.38
+          },
+          {
+            "id": "reason_logic",
+            "tokens": 256,
+            "ttft_s": 0.429,
+            "decode_tps": 64.4
+          },
+          {
+            "id": "ja_tech",
+            "tokens": 256,
+            "ttft_s": 0.432,
+            "decode_tps": 26.39
+          },
+          {
+            "id": "ja_code",
+            "tokens": 256,
+            "ttft_s": 0.431,
+            "decode_tps": 49.18
+          },
+          {
+            "id": "long_gen",
+            "tokens": 384,
+            "ttft_s": 0.437,
+            "decode_tps": 36.2
+          },
+          {
+            "id": "abli_check",
+            "tokens": 256,
+            "ttft_s": 0.433,
+            "decode_tps": 34.98
+          }
+        ]
+      },
+      "needle": [
+        {
+          "target_tokens": 32000,
+          "prompt_tokens": 55744,
+          "hits": "3/3",
+          "pass": true,
+          "ttft_s": 83.191,
+          "prefill_tps": 670.1,
+          "decode_tps": 127.32,
+          "raw_preview": "{\n  \"alpha_code\": \"ORBIT-32000-7K9M\",\n  \"beta_port\": 18096,\n  \"gamma_owner\": \"KAZUKI-LAB-32X\"\n}"
+        },
+        {
+          "target_tokens": 64000,
+          "prompt_tokens": 111353,
+          "hits": "3/3",
+          "pass": true,
+          "ttft_s": 201.289,
+          "prefill_tps": 553.2,
+          "decode_tps": 71.47,
+          "raw_preview": "{\n  \"alpha_code\": \"ORBIT-64000-7K9M\",\n  \"beta_port\": \"18192\",\n  \"gamma_owner\": \"KAZUKI-LAB-64X\"\n}"
+        },
+        {
+          "target_tokens": 96000,
+          "pass": false,
+          "error": "HTTP Error 400: Bad Request"
+        }
+      ]
+    }
+  },
+  "gpu_telemetry": {
+    "samples": 1176,
+    "mean_power_w": 70.9,
+    "max_power_w": 80.65,
+    "mean_sm_mhz": 1299.6,
+    "peak_vram_mib": 21571.0
+  }
+}

@@ -1,0 +1,44 @@
+diff --git a/ggml/src/ggml-cuda/mmvq.cu b/ggml/src/ggml-cuda/mmvq.cu
+--- a/ggml/src/ggml-cuda/mmvq.cu
++++ b/ggml/src/ggml-cuda/mmvq.cu
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ #include "common-arch.cuh"
+ #include "common-context.cuh"
+ #include "common-launch.cuh"
+@@ -346,6 +347,35 @@ int get_mmvq_mmid_max_batch(ggml_type type, int cc) {
+ }
+ 
+ bool ggml_cuda_should_use_mmvq(enum ggml_type type, int cc, int64_t ne11) {
++    // L4 (sm_89, 72W TDP) runtime MMVQ->MMQ crossover override (ported from hanxiao/Qwen3.8-27B-UD-Q4_K_XL-L4).
++    // Upstream Ada heuristics are tuned on 450W RTX 4090; on 72W L4, routing B >= 3 onto INT8 Tensor Core MMQ
++    // (GGML_MMVQ_MAX=2) cuts speculative verification latency by ~16%+.
++    struct mmvq_thresholds {
++        int64_t def, q5k, q4k, q6k, iq4xs;
++        static int64_t get(const char * name, int64_t fallback) {
++            const char * s = getenv(name);
++            return s ? atoll(s) : fallback;
++        }
++        mmvq_thresholds() {
++            def   = get("GGML_MMVQ_MAX", (int64_t) MMVQ_MAX_BATCH_SIZE);
++            q5k   = get("GGML_MMVQ_MAX_Q5K",   def);
++            q4k   = get("GGML_MMVQ_MAX_Q4K",   def);
++            q6k   = get("GGML_MMVQ_MAX_Q6K",   def);
++            iq4xs = get("GGML_MMVQ_MAX_IQ4XS", def);
++        }
++    };
++    static const mmvq_thresholds th;
++    int64_t lim = th.def;
++    switch (type) {
++        case GGML_TYPE_Q5_K:   lim = th.q5k;   break;
++        case GGML_TYPE_Q4_K:   lim = th.q4k;   break;
++        case GGML_TYPE_Q6_K:   lim = th.q6k;   break;
++        case GGML_TYPE_IQ4_XS: lim = th.iq4xs; break;
++        default: break;
++    }
++    if (ne11 > lim) {
++        return false;
++    }
+     if (!ggml_is_quantized(type)) {
+         return false;
+     }

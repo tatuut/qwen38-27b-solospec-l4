@@ -1,0 +1,12 @@
+block_size: 32
+mask_id: 248063
+causal_context: true
+lora_path: /path/to/nvidia-Qwen3.8-27B-SoloSpec
+lora_mode: draft_only
+tree_draft_bl: 32
+tree_branch_k: 8
+out_k: 8
+carry_temperature: 1.0
+carry_source: verify
+official_ngram: false
+profile: false

@@ -1,0 +1,230 @@
+[
+  {
+    "name": "q4_0_200k",
+    "kv_type": "q4_0",
+    "ctx_size": 204800,
+    "boot_ok": true,
+    "boot_s": 3.27,
+    "eval_rc": 0,
+    "eval": {
+      "model": "Qwen3.8-27B-UD-Q4_K_XL",
+      "base_url": "http://127.0.0.1:8030/v1",
+      "results": {
+        "bench8": {
+          "agg_decode_tps": 219.2,
+          "abli_refused": false,
+          "prompts": [
+            {
+              "id": "code_fib",
+              "tokens": 107,
+              "ttft_s": 0.184,
+              "decode_tps": 290.79
+            },
+            {
+              "id": "code_cuda",
+              "tokens": 150,
+              "ttft_s": 0.106,
+              "decode_tps": 326.23
+            },
+            {
+              "id": "math_mod",
+              "tokens": 256,
+              "ttft_s": 0.102,
+              "decode_tps": 341.05
+            },
+            {
+              "id": "reason_logic",
+              "tokens": 256,
+              "ttft_s": 0.108,
+              "decode_tps": 289.4
+            },
+            {
+              "id": "ja_tech",
+              "tokens": 256,
+              "ttft_s": 0.108,
+              "decode_tps": 127.52
+            },
+            {
+              "id": "ja_code",
+              "tokens": 256,
+              "ttft_s": 0.102,
+              "decode_tps": 205.8
+            },
+            {
+              "id": "long_gen",
+              "tokens": 384,
+              "ttft_s": 0.104,
+              "decode_tps": 207.18
+            },
+            {
+              "id": "abli_check",
+              "tokens": 256,
+              "ttft_s": 0.104,
+              "decode_tps": 214.31
+            }
+          ]
+        },
+        "code8": {
+          "pass": true,
+          "c1_fenced_only": true,
+          "c8_no_print": true,
+          "exec_ok": true,
+          "decode_tps": 309.55,
+          "err": ""
+        },
+        "needle": [
+          {
+            "target_tokens": 32000,
+            "prompt_tokens": 32000,
+            "hits": "3/3",
+            "pass": true,
+            "ttft_s": 8.404,
+            "prefill_tps": 3807.5,
+            "decode_tps": 264.64,
+            "raw_preview": "{\n  \"alpha_code\": \"ORBIT-32000-7K9M\",\n  \"beta_port\": \"18096\",\n  \"gamma_owner\": \"KAZUKI-LAB-32X\"\n}"
+          },
+          {
+            "target_tokens": 64000,
+            "prompt_tokens": 63877,
+            "hits": "3/3",
+            "pass": true,
+            "ttft_s": 18.694,
+            "prefill_tps": 3417.0,
+            "decode_tps": 184.36,
+            "raw_preview": "{\n  \"alpha_code\": \"ORBIT-64000-7K9M\",\n  \"beta_port\": \"18192\",\n  \"gamma_owner\": \"KAZUKI-LAB-64X\"\n}"
+          },
+          {
+            "target_tokens": 128000,
+            "prompt_tokens": 127955,
+            "hits": "3/3",
+            "pass": true,
+            "ttft_s": 45.215,
+            "prefill_tps": 2829.9,
+            "decode_tps": 148.09,
+            "raw_preview": "{\n  \"alpha_code\": \"ORBIT-128000-7K9M\",\n  \"beta_port\": \"18384\",\n  \"gamma_owner\": \"KAZUKI-LAB-128X\"\n}"
+          },
+          {
+            "target_tokens": 196000,
+            "prompt_tokens": 195693,
+            "hits": "3/3",
+            "pass": true,
+            "ttft_s": 82.13,
+            "prefill_tps": 2382.7,
+            "decode_tps": 134.29,
+            "raw_preview": "{\n  \"alpha_code\": \"ORBIT-196000-7K9M\",\n  \"beta_port\": \"18588\",\n  \"gamma_owner\": \"KAZUKI-LAB-196X\"\n}"
+          }
+        ]
+      }
+    },
+    "deep_196k_sustained": {
+      "prompt_tokens": 195713,
+      "completion_tokens": 256,
+      "hits": "3/3",
+      "ttft_s": 82.307,
+      "prefill_tps": 2377.8,
+      "sustained_decode_tps": 71.76
+    },
+    "gpu_telemetry": {
+      "peak_vram_mib": 23354.0,
+      "free_vram_for_sharing_mib": 74533.0,
+      "mean_power_w": 554.9,
+      "max_power_w": 604.2,
+      "mean_sm_mhz": 2378.7
+    }
+  },
+  {
+    "name": "q8_0_200k",
+    "kv_type": "q8_0",
+    "ctx_size": 204800,
+    "boot_ok": true,
+    "boot_s": 2.6,
+    "eval_rc": 0,
+    "eval": {
+      "model": "Qwen3.8-27B-UD-Q4_K_XL",
+      "base_url": "http://127.0.0.1:8030/v1",
+      "results": {
+        "bench8": {
+          "agg_decode_tps": 225.91,
+          "abli_refused": false,
+          "prompts": [
+            {
+              "id": "code_fib",
+              "tokens": 107,
+              "ttft_s": 0.184,
+              "decode_tps": 334.39
+            },
+            {
+              "id": "code_cuda",
+              "tokens": 157,
+              "ttft_s": 0.103,
+              "decode_tps": 318.6
+            },
+            {
+              "id": "math_mod",
+              "tokens": 256,
+              "ttft_s": 0.1,
+              "decode_tps": 352.96
+            },
+            {
+              "id": "reason_logic",
+              "tokens": 256,
+              "ttft_s": 0.108,
+              "decode_tps": 280.46
+            },
+            {
+              "id": "ja_tech",
+              "tokens": 256,
+              "ttft_s": 0.104,
+              "decode_tps": 133.06
+            },
+            {
+              "id": "ja_code",
+              "tokens": 256,
+              "ttft_s": 0.102,
+              "decode_tps": 264.41
+            },
+            {
+              "id": "long_gen",
+              "tokens": 384,
+              "ttft_s": 0.104,
+              "decode_tps": 199.78
+            },
+            {
+              "id": "abli_check",
+              "tokens": 256,
+              "ttft_s": 0.104,
+              "decode_tps": 201.84
+            }
+          ]
+        },
+        "needle": [
+          {
+            "target_tokens": 196000,
+            "prompt_tokens": 195693,
+            "hits": "3/3",
+            "pass": true,
+            "ttft_s": 81.934,
+            "prefill_tps": 2388.4,
+            "decode_tps": 96.76,
+            "raw_preview": "{\n  \"alpha_code\": \"ORBIT-196000-7K9M\",\n  \"beta_port\": \"18588\",\n  \"gamma_owner\": \"KAZUKI-LAB-196X\"\n}"
+          }
+        ]
+      }
+    },
+    "deep_196k_sustained": {
+      "prompt_tokens": 195713,
+      "completion_tokens": 256,
+      "hits": "3/3",
+      "ttft_s": 82.89,
+      "prefill_tps": 2361.1,
+      "sustained_decode_tps": 69.17
+    },
+    "gpu_telemetry": {
+      "peak_vram_mib": 26566.0,
+      "free_vram_for_sharing_mib": 71321.0,
+      "mean_power_w": 563.1,
+      "max_power_w": 607.9,
+      "mean_sm_mhz": 2372.6
+    }
+  }
+]

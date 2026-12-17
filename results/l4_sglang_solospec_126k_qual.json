@@ -1,0 +1,57 @@
+{
+  "name": "exp_b_qual",
+  "boot_ok": true,
+  "boot_s": 141.07,
+  "log_metrics": {
+    "max_total_num_tokens": 126061,
+    "avail_mem_trace_gb": [
+      21.79,
+      3.8,
+      2.22,
+      2.2,
+      1.12
+    ],
+    "weight_load_s": 66.24,
+    "weight_mem_gb": 17.99,
+    "track1_hooks": [
+      "[L4-Track1] sitecustomize hooks active: lm_head_fp8=True embed_quant=int4 litetree_bf16=True",
+      "[L4-Track1] sitecustomize hooks active: lm_head_fp8=True embed_quant=int4 litetree_bf16=True",
+      "[L4-Track1] sitecustomize hooks active: lm_head_fp8=True embed_quant=int4 litetree_bf16=True",
+      "[L4-Track1] sitecustomize hooks active: lm_head_fp8=True embed_quant=int4 litetree_bf16=True",
+      "[L4-Track1] lm_head inplace FP8 E4M3: 248320x5120 2425.0 MiB -> 1213.4 MiB (saved 1211.6 MiB)",
+      "[L4-Track1] embed_tokens inplace int4: 248320x5120 2425.0 MiB -> 682.0 MiB (saved 1743.0 MiB)",
+      "[L4-Track1] post-load compression summary: {'lm_head': {'applied': True, 'shape': (248320, 5120), 'orig_bytes': 2542796800, 'new_bytes': 1272391680, 'saved_mib': 1211.55}, 'embed_tokens': {'applied': True, 'mode': 'int4', 'shape': (248320, 5120), 'orig_bytes': 2542796800, 'new_bytes': 715161600, 'saved_mib': 1742.97}}",
+      "[L4-Track1] Patched LinearSpec._carry_embed for compressed embed_tokens",
+      "[L4-Track1] Patched LiteTree _head_scores_kernel for BF16 Tu/Tv loads",
+      "[L4-Track1] LiteTree parent/child tables downcast FP32 -> BF16 (~508 MiB saved)"
+    ]
+  },
+  "eval_rc": 0,
+  "eval": {
+    "model": "Qwen3.8-27B-Heretic-SoloSpec",
+    "base_url": "http://127.0.0.1:8010/v1",
+    "results": {
+      "code8": {
+        "pass": true,
+        "c1_fenced_only": true,
+        "c8_no_print": true,
+        "exec_ok": true,
+        "decode_tps": 63.37,
+        "err": ""
+      },
+      "mathjson": {
+        "math_accuracy": "40/40",
+        "math_pass": true,
+        "misses": [],
+        "strict_json_pass": true
+      }
+    }
+  },
+  "gpu_telemetry": {
+    "samples": 90,
+    "mean_power_w": 69.25,
+    "max_power_w": 72.71,
+    "mean_sm_mhz": 1553.0,
+    "peak_vram_mib": 21531.0
+  }
+}

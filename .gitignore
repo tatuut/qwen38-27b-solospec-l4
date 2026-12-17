@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.so
+*.o
+.venv/
+venv/
+models/
+weights/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+*.tar.gz
+.DS_Store
+Thumbs.db

@@ -1,0 +1,40 @@
+{
+  "boot_ok": true,
+  "boot_s": 121.04,
+  "log_metrics": {
+    "max_total_num_tokens": 111731,
+    "avail_mem_trace_gb": [
+      21.79,
+      3.8,
+      2.47,
+      2.44,
+      1.32
+    ],
+    "weight_load_s": 49.81,
+    "weight_mem_gb": 17.99,
+    "track1_hooks": [
+      "[L4-Track1] sitecustomize hooks active: lm_head_fp8=True embed_quant=int4 litetree_bf16=True",
+      "[L4-Track1] sitecustomize hooks active: lm_head_fp8=True embed_quant=int4 litetree_bf16=True",
+      "[L4-Track1] sitecustomize hooks active: lm_head_fp8=True embed_quant=int4 litetree_bf16=True",
+      "[L4-Track1] sitecustomize hooks active: lm_head_fp8=True embed_quant=int4 litetree_bf16=True",
+      "[L4-Track1] lm_head inplace FP8 E4M3: 248320x5120 2425.0 MiB -> 1213.4 MiB (saved 1211.6 MiB)",
+      "[L4-Track1] embed_tokens inplace int4: 248320x5120 2425.0 MiB -> 682.0 MiB (saved 1743.0 MiB)",
+      "[L4-Track1] post-load compression summary: {'lm_head': {'applied': True, 'shape': (248320, 5120), 'orig_bytes': 2542796800, 'new_bytes': 1272391680, 'saved_mib': 1211.55}, 'embed_tokens': {'applied': True, 'mode': 'int4', 'shape': (248320, 5120), 'orig_bytes': 2542796800, 'new_bytes': 715161600, 'saved_mib': 1742.97}}",
+      "[L4-Track1] Patched LinearSpec._carry_embed for compressed embed_tokens",
+      "[L4-Track1] Patched LiteTree _head_scores_kernel for BF16 Tu/Tv loads",
+      "[L4-Track1] LiteTree parent/child tables downcast FP32 -> BF16 (~508 MiB saved)"
+    ]
+  },
+  "turn1_cold": {
+    "prompt_tokens": 16106,
+    "ttft_s": 20.115,
+    "prefill_tps": 800.7,
+    "text": "HICACHE-99Z"
+  },
+  "turn2_cached": {
+    "prompt_tokens": 16106,
+    "ttft_s": 19.924,
+    "prefill_tps": 808.4,
+    "text": "HICACHE-99Z"
+  }
+}
