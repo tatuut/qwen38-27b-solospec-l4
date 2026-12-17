@@ -1,6 +1,6 @@
 # Third-Party Notices & Attributions
 
-This repository contains **only lightweight code, patches, runtime hooks, evaluation scripts, and raw benchmark JSON results**. No model weights, checkpoints, or upstream binary distributions are bundled here.
+This repository contains **only lightweight code, patches, runtime hooks, evaluation scripts, diagrams, and raw benchmark JSON results**. No model weights, checkpoints, or upstream binary distributions are bundled here.
 
 Please respect the licenses and terms of the upstream projects and public model checkpoints referenced by this repository:
 
@@ -12,15 +12,9 @@ Please respect the licenses and terms of the upstream projects and public model 
 2. **SGLang (`sgl-project/sglang`)**
    - Licensed under Apache-2.0.
 
-3. **`llama.cpp` (`ggml-org/llama.cpp`)**
-   - Licensed under MIT. Built-in Hadamard KV rotation (`PR #21038`) and DFlash speculative decoding are upstream `llama.cpp` features.
-
-4. **`hanxiao/Qwen3.8-27B-UD-Q4_K_XL-L4`**
-   - `llamacpp_l4/0001-l4-mmvq-crossover.patch` ports the `GGML_MMVQ_MAX` runtime threshold override idea originally demonstrated by `hanxiao` for 72W L4 GPUs onto newer `llama.cpp` (`b13409+` / `mmvq.cu`).
-   - The 40-problem arithmetic sanity test (`seed=7`) in `eval/eval_quality_longctx.py` mirrors `hanxiao`'s `verify-quality.sh` methodology for comparability.
-
-5. **Public Model Checkpoints (downloaded directly by users from HuggingFace)**
+3. **Public Model Checkpoints (downloaded directly by users from HuggingFace)**
    - `jakejb53/Qwen3.8-27B-heretic-W4A16-G32-AutoRound-AWQ`
    - `nvidia/Qwen3.8-27B-SoloSpec` (Two-Pass LoRA + LiteTree)
-   - `unsloth/Qwen3.8-27B-GGUF` (`UD-Q4_K_XL`)
-   - `incoai/Qwen3.8-27B-DFlash2-GGUF` (`Q4_K_M`)
+
+4. **Appendix Reference Tooling**
+   - The preliminary G4 Blackwell hardware probe in the Appendix used upstream `ggml-org/llama.cpp` (MIT) with `unsloth/Qwen3.8-27B-GGUF` and `incoai/Qwen3.8-27B-DFlash2-GGUF`.
