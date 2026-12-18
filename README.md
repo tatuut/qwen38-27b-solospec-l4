@@ -6,8 +6,6 @@ Lightweight Ada (`sm_89`) patches, post-load in-place VRAM compression hooks, ev
 >
 > **Scope note:** All main benchmarks in this repository evaluate **SoloSpec (SGLang)** on NVIDIA L4 (`sm_89`). Non-SoloSpec experiments (e.g. `llama.cpp` 200K on L4) are intentionally excluded from the main results; only a brief preliminary hardware trial on Colab G4 (Blackwell 96GB) is included at the bottom as an **Appendix** for future optimization context.
 
-![Qwen3.8-27B + SoloSpec on NVIDIA L4 Benchmark](assets/l4_solospec_bench.png)
-
 ---
 
 ## Measured Results on NVIDIA L4 (`23,034 MiB`, ECC ON, 2026-12-17)
@@ -29,7 +27,6 @@ Lightweight Ada (`sm_89`) patches, post-load in-place VRAM compression hooks, ev
 Upstream `NVlabs/SoloSpec` targets 96GB Blackwell GPUs (`sm_100` / `sm_120`) and OOMs immediately on 24GB L4. Five engineering pieces unlock L4:
 
 ### 1. Shared 1-Layer GDN Scratch + Accepted-Path Replay (`-4.38 GiB`, lossless)
-![Shared 1-Layer GDN Scratch + Replay Tape](assets/gdn_shared_scratch.png)
 - Upstream SoloSpec allocates `[48, 2, 32, 48, 128, 128]` BF16 intermediate Gated DeltaNet states (**`4.50 GiB`**) so all 48 layers can hold 32 speculative branches simultaneously.
 - [`sglang_l4/kernels/l4_shared_ssm_replay.py`](sglang_l4/kernels/l4_shared_ssm_replay.py) reuses a single physical layer scratch (`96 MiB`) across all 48 layers and records only compact `(k, v, a, b)` inputs onto a **`25 MiB`** replay tape (**`0.118 GiB`** total, **`-4.38 GiB` saved**). At commit time, a custom Triton kernel replays **only the accepted path** (~7 tokens) onto `ssm_states` in **`0.672 ms/round`** with **`max_abs_diff = 0.000000`**.
 
